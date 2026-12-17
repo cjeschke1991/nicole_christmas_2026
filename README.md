@@ -46,7 +46,9 @@ Christmas 2026 gift for Nicole, built from the Fandango receipt for our first da
 ## Status (Dec 17)
 
 - Steps 4–7 done with placeholder art: `poster/poster.html` (ticket + receipt built in as HTML/CSS; fonts in `poster/fonts/`), `poster/export.sh [../art/final.png]` → `the-keeping-18x24.pdf` (18×24in, gitignored, ~70 MB from grain) + `poster/preview.png`.
-- Waiting on: photos (step 1–3) and two inside jokes (red `[Inside joke]` placeholders in billing block).
-- Draft extra credit line to confirm: "Based on a true story · Filmed on location in the suburbs of Chicago · No sequels needed — it never stopped running".
+- Photos saved in `art/source/` (prom-kiss, deck, sunflower-selfie; all 768×1024 phone shots of framed prints).
+- Inside jokes placed in billing block: "Also Starring Babecicle", "Special Effects by Butterflies in My Stomach", "Sequel greenlit the same night: 'So are we doing it again next Saturday?'".
+- Art round 1: `art/options/option-1..4` (sunflower, prom kiss, deck, combined faces + kiss inset), all 768×1024 from built-in GenerateImage (user-image-generation MCP was erroring). Waiting on Clay's pick.
+- Known follow-ups after pick: tune art crop/position (title currently covers the kiss inset in option 4; top credit overlaps forehead); upscale chosen art for print.
 
 **Billing-block copy (draft):** Starring CLAY and NICOLE · Opened Friday, April 6, 2007 · 5:25 PM · Century 16 Deer Park, Deer Park, IL · Admit Two · $16.00 · [inside joke 1] · [inside joke 2]
