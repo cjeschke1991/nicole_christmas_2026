@@ -25,11 +25,18 @@
   .poster { position: relative; width: 18in; height: 24in; overflow: hidden; background: var(--ink); }
 
   /* ---------- Art ---------- */
+  .poster::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 45% at 50% 30%, rgba(120,70,20,.45), transparent 75%);
+  }
   .art {
-    position: absolute; left: 0; top: 0; width: 18in; height: 16.5in;
-    background: var(--art, none) center 30% / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+    position: absolute; left: 50%; top: 0; width: 13.8in; height: 18.4in; transform: translateX(-50%);
+    background: var(--art, none) center top / cover no-repeat;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 7%, #000 72%, transparent 92%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-composite: intersect;
   }
   .art.placeholder {
     background:
@@ -56,16 +63,16 @@
 
   /* ---------- Blurbs ---------- */
   .blurb {
-    position: absolute; top: 1.7in; width: 5.6in; text-align: center; color: var(--gold-hi); white-space: nowrap;
+    position: absolute; top: 9.6in; width: 3.3in; text-align: center; color: var(--gold-hi); text-shadow: 0 0 0.12in #000, 0 0 0.25in #000;
   }
-  .blurb.left { left: 0.9in; }
-  .blurb.right { right: 0.9in; }
+  .blurb.left { left: 0.55in; }
+  .blurb.right { right: 0.55in; }
   .blurb .stars { font: 0.3in "Cinzel"; letter-spacing: .12em; color: var(--gold); }
   .blurb q { display: block; font: italic 500 0.36in/1.15 "Cormorant"; quotes: "\201C" "\201D"; margin-top: .06in; }
   .blurb .who { display: block; margin-top: .1in; font: 0.2in "League Gothic"; letter-spacing: .22em; color: var(--gold); }
 
   /* ---------- Title ---------- */
-  .title-wrap { position: absolute; top: 12.55in; left: 0; right: 0; text-align: center; }
+  .title-wrap { position: absolute; top: 13.35in; left: 0; right: 0; text-align: center; }
   .title {
     display: inline-block;
     font: 700 1.55in/1 "Cinzel"; letter-spacing: .07em;
@@ -81,7 +88,7 @@
 
   /* ---------- Billing block ---------- */
   .billing {
-    position: absolute; top: 15.55in; left: 1.2in; right: 1.2in; text-align: center;
+    position: absolute; top: 16.3in; left: 1.2in; right: 1.2in; text-align: center;
     font-family: "League Gothic"; color: #b89a6a; text-transform: uppercase;
   }
   .billing .names { font-size: 0.5in; letter-spacing: .3em; color: var(--gold); }
@@ -93,7 +100,7 @@
 
   /* ---------- Lower band ---------- */
   .band {
-    position: absolute; top: 17.85in; left: 0.9in; right: 0.9in; height: 4.65in;
+    position: absolute; top: 18.4in; left: 0.9in; right: 0.9in; height: 4.25in;
     display: flex; align-items: center; justify-content: space-between; gap: 0.6in;
   }
   .band-rule { position: absolute; left: 0.9in; right: 0.9in; height: 0.012in; background: linear-gradient(90deg, transparent, var(--gold-lo), transparent); }
@@ -158,11 +165,11 @@
 
   <div class="blurb left">
     <div class="stars">★★★★★</div>
-    <q>Still the best $16 we ever spent.</q>
+    <q>Still the best $16<br>we ever spent.</q>
   </div>
   <div class="blurb right">
     <div class="stars">★★★★★</div>
-    <q>Two thumbs up. Twenty years running.</q>
+    <q>Two thumbs up.<br>Twenty years running.</q>
   </div>
 
   <div class="title-wrap">
@@ -179,7 +186,7 @@
     </div>
   </div>
 
-  <div class="band-rule" style="top:17.6in"></div>
+  <div class="band-rule" style="top:18.15in"></div>
   <div class="band">
     <div class="ticket">
       <span class="notch t"></span><span class="notch b"></span>

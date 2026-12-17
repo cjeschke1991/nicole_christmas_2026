@@ -48,7 +48,10 @@ Christmas 2026 gift for Nicole, built from the Fandango receipt for our first da
 - Steps 4–7 done with placeholder art: `poster/poster.html` (ticket + receipt built in as HTML/CSS; fonts in `poster/fonts/`), `poster/export.sh [../art/final.png]` → `the-keeping-18x24.pdf` (18×24in, gitignored, ~70 MB from grain) + `poster/preview.png`.
 - Photos saved in `art/source/` (prom-kiss, deck, sunflower-selfie; all 768×1024 phone shots of framed prints).
 - Inside jokes placed in billing block: "Also Starring Babecicle", "Special Effects by Butterflies in My Stomach", "Sequel greenlit the same night: 'So are we doing it again next Saturday?'".
-- Art round 1: `art/options/option-1..4` (sunflower, prom kiss, deck, combined faces + kiss inset), all 768×1024 from built-in GenerateImage (user-image-generation MCP was erroring). Waiting on Clay's pick.
-- Known follow-ups after pick: tune art crop/position (title currently covers the kiss inset in option 4; top credit overlaps forehead); upscale chosen art for print.
+- Art round 1: `art/options/option-1..4` (sunflower, prom kiss, deck, combined faces + kiss inset), from built-in GenerateImage (user-image-generation MCP was erroring).
+- **Picked option 4.** Upscaled 4× with Real-ESRGAN (`realesrgan-x4plus`, macOS ncnn build from GitHub release v0.2.5.0) → `art/final.jpg` (3456×4608, q92).
+- Layout reworked for option 4: art is a centered 13.8×18.4in panel with faded edges; blurbs moved to the sides; title over the lake below the kiss; billing/band shifted down.
+- **Build:** `poster/export.sh ../art/final.jpg` → `the-keeping-18x24.pdf` (~75 MB) + `poster/preview.png`.
+- Next: Clay reviews preview; then print (18×24, matte/satin, no scaling) + frame.
 
 **Billing-block copy (draft):** Starring CLAY and NICOLE · Opened Friday, April 6, 2007 · 5:25 PM · Century 16 Deer Park, Deer Park, IL · Admit Two · $16.00 · [inside joke 1] · [inside joke 2]
