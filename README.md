@@ -17,3 +17,36 @@ Christmas 2026 gift for Nicole, built from the Fandango receipt for our first da
 - Tone: heartfelt with a few inside jokes
 - Output: print-ready 18×24 PDF at 300 dpi; print same-day (FedEx Office / Walgreens), frame from Target/Michaels
 - Deadline: Christmas, Dec 25, 2026
+
+## Approved design
+
+**Layout (top → bottom):** credit line "A Clay & Nicole Production · In Theaters Since 2007" → illustrated art of us (~60%) with two blurbs ("Still the best $16 we ever spent." / "Two thumbs up. Twenty years running.") → THE KEEPING in tall gold serif caps + tagline "It started with two tickets." → billing block (Starring Clay and Nicole · Opened Friday, April 6, 2007 · 5:25 PM · Century 16 Deer Park · Admit Two · $16.00 + 1–2 inside-joke credits) → dark band with tilted 2007 ticket replica (left) and monospace receipt strip (right) → "Now playing: Year 20 · Anniversary showing April 6, 2027."
+
+**Pipeline:** photo(s) → 4–6 AI-stylized "cinematic gold" options, user picks (fallback: stylize background/lighting only) → ticket as vector, receipt retyped in monospace → poster as 18×24in HTML → headless-browser PDF @ 300 dpi + PNG preview. Folders: `art/`, `poster/`, final `the-keeping-18x24.pdf`.
+
+**Checks:** user approves likeness first; verify every receipt detail and spelling; 0.5in safe margin; no hairline gold text; PNG proof (optional 11×17 test print).
+
+**Schedule:** Dec 17–18 photos + jokes, art picked → Dec 19 build + revise → Dec 20 final PDF → Dec 21–22 print (matte/satin) + buy frame → Dec 23 frame and wrap.
+
+**Inputs needed from Clay:** 1–2 clear photos of us (2007-era ideal), 1–2 inside jokes.
+
+## Implementation plan
+
+1. **Inputs** — save photos to `art/source/`; record inside jokes in the billing-block copy below.
+2. **Art options** — run the best photo through image editing with a fixed "painted cinematic movie poster, warm gold/amber key light, deep shadows, film grain, portrait 3:4" prompt; save 4–6 results as `art/options/option-N.png`; show all; Clay picks. If likeness fails after two rounds, switch to fallback (real photo + stylized background/grade).
+3. **Upscale** — upscale the chosen art to ≥5400px wide → `art/final.png`.
+4. **Ticket replica** — `poster/ticket.svg`: thermal-ticket look, perforated stub, text THE REAPING · FRI 04/06/07 · 5:25PM · CENTURY 16 DEER PARK · BARGAIN · ADMIT 2 · $16.00.
+5. **Receipt strip** — `poster/receipt.html` fragment: Movie / Date / Time / Quantity / Where / Total Charged retyped verbatim in monospace on off-white.
+6. **Poster page** — `poster/poster.html` at 18in × 24in (CSS `@page`), sections per approved layout, 0.5in safe margin, serif title font + condensed credit font (Google Fonts, embedded locally).
+7. **Export** — headless Chromium → `the-keeping-18x24.pdf` plus `poster/preview.png`.
+8. **Review loop** — Clay reviews preview; fix copy/layout; re-export.
+9. **Final checks** — every receipt detail, names, spelling, safe margin, no hairline gold strokes.
+10. **Handoff** — print instructions (FedEx Office/Walgreens, 18×24, matte or satin, "no scaling") and frame shopping note; update this README with status.
+
+## Status (Dec 17)
+
+- Steps 4–7 done with placeholder art: `poster/poster.html` (ticket + receipt built in as HTML/CSS; fonts in `poster/fonts/`), `poster/export.sh [../art/final.png]` → `the-keeping-18x24.pdf` (18×24in, gitignored, ~70 MB from grain) + `poster/preview.png`.
+- Waiting on: photos (step 1–3) and two inside jokes (red `[Inside joke]` placeholders in billing block).
+- Draft extra credit line to confirm: "Based on a true story · Filmed on location in the suburbs of Chicago · No sequels needed — it never stopped running".
+
+**Billing-block copy (draft):** Starring CLAY and NICOLE · Opened Friday, April 6, 2007 · 5:25 PM · Century 16 Deer Park, Deer Park, IL · Admit Two · $16.00 · [inside joke 1] · [inside joke 2]

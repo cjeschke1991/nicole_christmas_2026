@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Keeping — 18×24 poster</title>
+<style>
+  @font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.ttf"); font-weight: 400 900; }
+  @font-face { font-family: "League Gothic"; src: url("fonts/LeagueGothic.ttf"); }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Regular.ttf"); }
+  @font-face { font-family: "Courier Prime"; src: url("fonts/CourierPrime-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Italic.ttf"); font-style: italic; font-weight: 300 700; }
+
+  @page { size: 18in 24in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 18in; height: 24in; background: #050302; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  :root {
+    --gold-hi: #fbe7b0;
+    --gold: #d9a94e;
+    --gold-lo: #8a5a1c;
+    --ink: #0a0604;
+  }
+
+  .poster { position: relative; width: 18in; height: 24in; overflow: hidden; background: var(--ink); }
+
+  /* ---------- Art ---------- */
+  .art {
+    position: absolute; left: 0; top: 0; width: 18in; height: 16.5in;
+    background: var(--art, none) center 30% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  }
+  .art.placeholder {
+    background:
+      radial-gradient(ellipse 45% 38% at 58% 36%, rgba(255,214,140,.55), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(150,80,20,.45), transparent 75%),
+      linear-gradient(#1a0e05, #0a0604);
+  }
+  .art.placeholder::after {
+    content: "ILLUSTRATED ART OF CLAY & NICOLE GOES HERE";
+    position: absolute; left: 0; right: 0; top: 6.5in; text-align: center;
+    font: 0.35in "League Gothic"; letter-spacing: .15em; color: rgba(251,231,176,.35);
+  }
+  .vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 75% 60% at 50% 35%, transparent 40%, rgba(5,3,2,.85) 100%);
+  }
+  .grain { position: absolute; inset: 0; opacity: .10; mix-blend-mode: overlay; }
+
+  /* ---------- Top credit ---------- */
+  .top-credit {
+    position: absolute; top: 0.8in; left: 0; right: 0; text-align: center;
+    font: 600 0.2in "Cinzel"; letter-spacing: .32em; color: var(--gold);
+  }
+
+  /* ---------- Blurbs ---------- */
+  .blurb {
+    position: absolute; top: 1.7in; width: 5.6in; text-align: center; color: var(--gold-hi); white-space: nowrap;
+  }
+  .blurb.left { left: 0.9in; }
+  .blurb.right { right: 0.9in; }
+  .blurb .stars { font: 0.3in "Cinzel"; letter-spacing: .12em; color: var(--gold); }
+  .blurb q { display: block; font: italic 500 0.36in/1.15 "Cormorant"; quotes: "\201C" "\201D"; margin-top: .06in; }
+  .blurb .who { display: block; margin-top: .1in; font: 0.2in "League Gothic"; letter-spacing: .22em; color: var(--gold); }
+
+  /* ---------- Title ---------- */
+  .title-wrap { position: absolute; top: 12.55in; left: 0; right: 0; text-align: center; }
+  .title {
+    display: inline-block;
+    font: 700 1.55in/1 "Cinzel"; letter-spacing: .07em;
+    transform: scaleY(1.28); transform-origin: center bottom;
+    background: linear-gradient(to bottom, var(--gold-hi) 0%, var(--gold) 45%, var(--gold-lo) 58%, var(--gold) 72%, var(--gold-hi) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0.04in 0.08in rgba(0,0,0,.9));
+  }
+  .tagline {
+    margin-top: 0.42in;
+    font: italic 500 0.46in "Cormorant"; letter-spacing: .03em; color: var(--gold-hi);
+  }
+
+  /* ---------- Billing block ---------- */
+  .billing {
+    position: absolute; top: 15.55in; left: 1.2in; right: 1.2in; text-align: center;
+    font-family: "League Gothic"; color: #b89a6a; text-transform: uppercase;
+  }
+  .billing .names { font-size: 0.5in; letter-spacing: .3em; color: var(--gold); }
+  .billing .names .amp { font-family: "Cinzel"; font-size: .32in; letter-spacing: 0; padding: 0 .3in 0 .02in; position: relative; top: -.06in; }
+  .billing .credits { margin-top: 0.1in; font-size: 0.24in; line-height: 1.32; letter-spacing: .06em; }
+  .billing .credits b { font-weight: 400; color: #e3c890; }
+  .billing .credits .sm { font-size: .17in; letter-spacing: .1em; }
+  .todo { color: #ff6a5a; }
+
+  /* ---------- Lower band ---------- */
+  .band {
+    position: absolute; top: 17.85in; left: 0.9in; right: 0.9in; height: 4.65in;
+    display: flex; align-items: center; justify-content: space-between; gap: 0.6in;
+  }
+  .band-rule { position: absolute; left: 0.9in; right: 0.9in; height: 0.012in; background: linear-gradient(90deg, transparent, var(--gold-lo), transparent); }
+
+  /* Ticket */
+  .ticket {
+    flex: none; position: relative; width: 7.6in; height: 3.1in;
+    transform: rotate(-4deg);
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(160,120,60,.10), transparent 60%),
+      linear-gradient(105deg, #f4ead2, #ece0c2 55%, #e6d6b2);
+    box-shadow: 0 0.12in 0.35in rgba(0,0,0,.75), 0 0 0.02in rgba(0,0,0,.4);
+    color: #2a2018; font-family: "Courier Prime";
+    display: flex;
+  }
+  .ticket .main { position: relative; flex: 1; padding: 0.25in 0.3in; }
+  .ticket .stub {
+    width: 2.05in; padding: 0.25in 0.22in;
+    border-left: 0.03in dashed rgba(60,40,20,.45);
+    font-size: 0.17in; line-height: 1.45;
+  }
+  .ticket .notch { position: absolute; width: 0.32in; height: 0.32in; border-radius: 50%; background: #0a0604; right: 2.05in; transform: translateX(50%); }
+  .ticket .notch.t { top: -0.16in; } .ticket .notch.b { bottom: -0.16in; }
+  .ticket .theater { font: 700 0.2in "Courier Prime"; letter-spacing: .08em; }
+  .ticket .addr { font-size: 0.13in; letter-spacing: .04em; opacity: .8; }
+  .ticket .movie { margin: 0.18in 0 0.14in; font: 0.62in/1 "League Gothic"; letter-spacing: .06em; }
+  .ticket .row { display: flex; justify-content: space-between; font: 700 0.22in "Courier Prime"; letter-spacing: .05em; }
+  .ticket .row + .row { margin-top: 0.06in; }
+  .ticket .fine { position: absolute; left: 0.3in; bottom: 0.2in; font-size: 0.115in; letter-spacing: .06em; opacity: .7; }
+  .ticket .stub .big { font: 0.34in/1 "League Gothic"; letter-spacing: .05em; margin: 0.05in 0 0.08in; }
+  .ticket .stub .label { font-size: 0.12in; letter-spacing: .12em; opacity: .7; }
+
+  /* Receipt */
+  .receipt {
+    flex: none; width: 6.9in; transform: rotate(1.5deg);
+    background: linear-gradient(#fbf8f0, #f1ece0);
+    box-shadow: 0 0.12in 0.35in rgba(0,0,0,.75);
+    padding: 0.26in 0.32in 0.28in;
+    font: 0.145in/1.38 "Courier Prime"; color: #23201b; white-space: pre;
+  }
+  .receipt .hdr { font-size: 0.125in; color: #6b655b; }
+  .receipt b { font-weight: 700; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    position: absolute; bottom: 0.72in; left: 0; right: 0; text-align: center;
+    font: 600 0.2in "Cinzel"; letter-spacing: .3em; color: var(--gold);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="art placeholder" id="art"></div>
+  <div class="vignette"></div>
+  <svg class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#n)"/>
+  </svg>
+
+  <div class="top-credit">A CLAY &amp; NICOLE PRODUCTION · IN THEATERS SINCE 2007</div>
+
+  <div class="blurb left">
+    <div class="stars">★★★★★</div>
+    <q>Still the best $16 we ever spent.</q>
+  </div>
+  <div class="blurb right">
+    <div class="stars">★★★★★</div>
+    <q>Two thumbs up. Twenty years running.</q>
+  </div>
+
+  <div class="title-wrap">
+    <div class="title">THE KEEPING</div>
+    <div class="tagline">It started with two tickets.</div>
+  </div>
+
+  <div class="billing">
+    <div class="names">Clay<span class="amp">&amp;</span>Nicole</div>
+    <div class="credits">
+      <b>Starring</b> Clay and Nicole &nbsp;·&nbsp; <b>Opened</b> Friday, April 6, 2007 &nbsp;·&nbsp; 5:25 PM &nbsp;·&nbsp; Century 16 Deer Park, Deer Park, IL<br>
+      <b>Admit Two</b> &nbsp;·&nbsp; $16.00 &nbsp;·&nbsp; <span class="todo">[Inside joke 1]</span> &nbsp;·&nbsp; <span class="todo">[Inside joke 2]</span><br>
+      <span class="sm">Based on a true story &nbsp;·&nbsp; Filmed on location in the suburbs of Chicago &nbsp;·&nbsp; No sequels needed — it never stopped running</span>
+    </div>
+  </div>
+
+  <div class="band-rule" style="top:17.6in"></div>
+  <div class="band">
+    <div class="ticket">
+      <span class="notch t"></span><span class="notch b"></span>
+      <div class="main">
+        <div class="theater">CENTURY 16 DEER PARK</div>
+        <div class="addr">21600 W FIELD PARKWAY · DEER PARK, IL 60010</div>
+        <div class="movie">THE REAPING</div>
+        <div class="row"><span>FRI 04/06/07</span><span>5:25 PM</span></div>
+        <div class="row"><span>BARGAIN · ADMIT 2</span><span>$16.00</span></div>
+        <div class="fine">PURCHASED VIA FANDANGO.COM · 04/06/07 3:47 PM · NO REFUNDS</div>
+      </div>
+      <div class="stub">
+        <div class="label">ADMIT</div>
+        <div class="big">TWO</div>
+        <div>THE REAPING</div>
+        <div>04/06/07</div>
+        <div>5:25 PM</div>
+        <div>$16.00</div>
+      </div>
+    </div>
+
+    <div class="receipt"><span class="hdr">From: Fandango
+To: me · Fri, Apr 6, 2007 at 3:47 PM</span>
+
+Thanks for ordering from Fandango.com!
+
+************************************
+<b>SHOWTIME &amp; THEATER DETAILS</b>
+************************************
+Movie:     The Reaping
+Date:      Friday, April 6, 2007
+Time:      5:25pm
+Quantity:  2 Bargain
+Where:     Century 16 Deer Park
+           21600 W Field Parkway
+           Deer Park, IL 60010
+
+Total Charged: $16.00</div>
+  </div>
+
+  <div class="footer">NOW PLAYING: YEAR 20 · ANNIVERSARY SHOWING APRIL 6, 2027</div>
+</div>
+
+<script>
+  // Swap in the chosen art: poster.html?art=../art/final.png
+  const art = new URLSearchParams(location.search).get("art");
+  if (art) {
+    const el = document.getElementById("art");
+    el.classList.remove("placeholder");
+    el.style.setProperty("--art", `url("${art}")`);
+  }
+</script>
+</body>
+</html>
