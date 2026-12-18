@@ -56,4 +56,10 @@ Christmas 2026 gift for Nicole, built from the Fandango receipt for our first da
 - Real-ESRGAN must run from its own folder (`cd /tmp/esr`) or it segfaults finding models.
 - Next: Clay picks a version (or prints both); print 18×24, matte/satin, no scaling; frame.
 
+## 3D print: ticket ornament (Dec 18)
+
+- `print/the-reaping-ticket-ornament.scad` → `print/the-reaping-ticket-ornament.stl` (~72×36 mm, 2 mm base, 0.65 mm raised text, stub + perf notches, 3.4 mm hanger hole).
+- Copy in Documents: `The Reaping - ticket ornament.stl`.
+- **Print:** flat on bed, 0.2 mm layers, no supports. Cream, silk gold, or ivory PLA. ~35–50 min. Ribbon through top hole.
+
 **Billing-block copy (draft):** Starring CLAY and NICOLE · Opened Friday, April 6, 2007 · 5:25 PM · Century 16 Deer Park, Deer Park, IL · Admit Two · $16.00 · [inside joke 1] · [inside joke 2]
