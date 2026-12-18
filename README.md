@@ -51,7 +51,7 @@ Christmas 2026 gift for Nicole, built from the Fandango receipt for our first da
 - Art round 1: `art/options/option-1..4` (sunflower, prom kiss, deck, combined faces + kiss inset), from built-in GenerateImage (user-image-generation MCP was erroring).
 - **Picked option 4.** Upscaled 4× with Real-ESRGAN (`realesrgan-x4plus`, macOS ncnn build from GitHub release v0.2.5.0) → `art/final.jpg` (3456×4608, q92).
 - Layout reworked for option 4: art is a centered 13.8×18.4in panel with faded edges; blurbs moved to the sides; title over the lake below the kiss; billing/band shifted down.
-- **Build:** `poster/export.sh ../art/final.jpg` → `the-keeping-18x24.pdf` (~75 MB) + `poster/preview.png`.
+- **Build:** `poster/export.sh ../art/final.jpg` → `the-keeping-18x24.pdf` + `poster/preview.png`. Avoid CSS `mask-composite` and SVG `mix-blend-mode` grain in `poster.html` — they render as black blocks in macOS Preview.
 - **Print PDFs:** `posters/The-Keeping-sunflower-photo-18x24.pdf` and `posters/The-Keeping-deck-photo-18x24.pdf` (also in `~/Documents/` with the same two variants).
 - **Two versions (Dec 18):** sunflower (`art/final.jpg` → `the-keeping-18x24.pdf`) and deck photo (`art/options/option-5-deck-combined.jpg` → `art/final-deck.jpg` → `poster/export.sh ../art/final-deck.jpg the-keeping-18x24-deck` → `the-keeping-18x24-deck.pdf`). Both copied to `~/Documents/The Keeping - 18x24 Poster (sunflower photo).pdf` and `(deck photo).pdf`.
 - Real-ESRGAN must run from its own folder (`cd /tmp/esr`) or it segfaults finding models.
